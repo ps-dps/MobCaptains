@@ -2,7 +2,7 @@
 namespace = __name__.split(':')[0]
 
 def item(item, weight, funcs):
-    funcs.append({"function":"minecraft:set_lore",
+    funcs.append({"type": "minecraft:set_lore",
         "mode": "append",
         "lore": [{ "text": "MobCaptains",
                     "color": "blue",
@@ -10,7 +10,7 @@ def item(item, weight, funcs):
     return {
         "type": "minecraft:item",
         "name": f'minecraft:{item}',
-        "functions": funcs,
+        "modifier": funcs,
         "weight": weight,
     }
 
@@ -18,19 +18,19 @@ def enchantments(*enchantments):
     enchs = {}
     for id, lvl in zip(enchantments[::2], enchantments[1::2]):
         if type(lvl) == tuple:
-            enchs[f'minecraft:{id}'] = { "min": lvl[0], "max": lvl[1] }
+            enchs[f'minecraft:{id}'] = { "type": "minecraft:uniform", "min": lvl[0], "max": lvl[1] }
         else:
             enchs[f'minecraft:{id}'] = lvl
-    return {"function": "minecraft:set_enchantments", "enchantments": enchs}
+    return {"type": "minecraft:set_enchantments", "enchantments": enchs}
 
 def components(**components):
     namespaced_components = {}
     for key, value in components.items():
         namespaced_components[f'minecraft:{key}'] = value
-    return { "function": "minecraft:set_components", "components": namespaced_components }
+    return {"type": "minecraft:set_components", "components": namespaced_components }
 
 def name(name, color):
-    return { "function": "minecraft:set_name",
+    return {"type": "minecraft:set_name",
         "target": "item_name",
         "name": {
             "text": name,
@@ -46,7 +46,7 @@ loot_table ./base/common {
             components(
                 potion_contents={"custom_effects": [{ "id": "minecraft:instant_health", "amplifier": 4, "duration": 240 }]},
             ),
-            {"function": "minecraft:set_potion", "id": "minecraft:strong_healing"},
+            {"type": "minecraft:set_potion", "id": "minecraft:strong_healing"},
         ]),
         item('shield', 100, [
             name('Riot Shield', '#2c348f'),
@@ -155,7 +155,7 @@ loot_table ./base/rare {
         item('totem_of_undying', 40, [
             name('Lucky Charm', '#81d600'),
             enchantments('protection', 1),
-            {"function": "minecraft:set_attributes", "modifiers": [{"attribute": "luck", "name": "ps-mob.lucky_charm", "amount": 1, "operation": "add_value", "id": "42600878-6e02-419a-97b4-695e8e4e3e14", "slot": "mainhand"}]},
+            {"type": "minecraft:set_attributes", "modifiers": [{"attribute": "luck", "name": "ps-mob.lucky_charm", "amount": 1, "operation": "add_value", "id": "42600878-6e02-419a-97b4-695e8e4e3e14", "slot": "mainhand"}]},
         ]),
         item('netherite_hoe', 70, [
             name('Reaper\'s Scythe', '#21000d'),
@@ -198,22 +198,22 @@ loot_table ./captain/common { "pools": [{ "rolls": 1, "entries": [
         "type": "minecraft:loot_table",
         "weight": 80,
         "value": "ps-mob:base/common",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 13,
         "value": "ps-mob:base/uncommon",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 6,
         "value": "ps-mob:base/rare",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 1,
         "value": "ps-mob:base/legendary",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     ]}]}
 
 loot_table ./captain/uncommon { "pools": [{ "rolls": 1, "entries": [
@@ -221,22 +221,22 @@ loot_table ./captain/uncommon { "pools": [{ "rolls": 1, "entries": [
         "type": "minecraft:loot_table",
         "weight": 13,
         "value": "ps-mob:base/common",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight":80,
         "value": "ps-mob:base/uncommon",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 6,
         "value": "ps-mob:base/rare",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 1,
         "value": "ps-mob:base/legendary",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     ]}]}
 
 loot_table ./captain/rare { "pools": [{ "rolls": 1, "entries": [
@@ -244,22 +244,22 @@ loot_table ./captain/rare { "pools": [{ "rolls": 1, "entries": [
         "type": "minecraft:loot_table",
         "weight": 6,
         "value": "ps-mob:base/common",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 13,
         "value": "ps-mob:base/uncommon",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 80,
         "value": "ps-mob:base/rare",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 1,
         "value": "ps-mob:base/legendary",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     ]}]}
 
 loot_table ./captain/legendary { "pools": [{ "rolls": 1, "entries": [
@@ -267,20 +267,20 @@ loot_table ./captain/legendary { "pools": [{ "rolls": 1, "entries": [
         "type": "minecraft:loot_table",
         "weight": 1,
         "value": "ps-mob:base/common",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 6,
         "value": "ps-mob:base/uncommon",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 13,
         "value": "ps-mob:base/rare",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     {
         "type": "minecraft:loot_table",
         "weight": 80,
         "value": "ps-mob:base/legendary",
-        "conditions": [{ "condition": "minecraft:killed_by_player" }]},
+        "condition": { "type": "minecraft:killed_by_player" }},
     ]}]}

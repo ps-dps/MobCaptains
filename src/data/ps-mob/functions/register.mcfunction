@@ -27,10 +27,11 @@ function ~/random:
     raw f'$execute store result score #random {namespace} run random value 1..$(max)'
 
 predicate ./should_spawn {
-    "condition": "minecraft:value_check", "value": {
+    "type": "minecraft:int_value_check", "value": {
+        "type": "minecraft:uniform",
         "min": 1,
         "max": 1000 },
-    "range": {
+    "test": {
         "min": 0,
         "max": {
             "type": "minecraft:score", "target": { "type": "minecraft:fixed",
